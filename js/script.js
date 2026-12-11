@@ -1,35 +1,46 @@
 document.addEventListener('DOMContentLoaded', () => {
     /* --- Navbar Scroll Effect --- */
     const navbar = document.querySelector('.navbar-premium');
-    
+    let scrollTicking = false;
+
     const handleScroll = () => {
+        if (!navbar) return;
         if (window.scrollY > 50) {
             navbar.classList.add('scrolled');
         } else {
             navbar.classList.remove('scrolled');
         }
+        scrollTicking = false;
     };
-    
-    window.addEventListener('scroll', handleScroll);
+
+    window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+            window.requestAnimationFrame(handleScroll);
+            scrollTicking = true;
+        }
+    }, { passive: true });
     handleScroll(); // Initial check
 
-    /* --- Scroll Reveal Animation --- */
+    /* --- Scroll Reveal Animation (IntersectionObserver) --- */
     const revealElements = document.querySelectorAll('.reveal');
-    
-    const revealOnScroll = () => {
-        const windowHeight = window.innerHeight;
-        const elementVisible = 100;
-        
-        revealElements.forEach(el => {
-            const elementTop = el.getBoundingClientRect().top;
-            if (elementTop < windowHeight - elementVisible) {
-                el.classList.add('active');
-            }
+
+    if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            rootMargin: '0px 0px 80px 0px',
+            threshold: 0.01
         });
-    };
-    
-    window.addEventListener('scroll', revealOnScroll);
-    revealOnScroll(); // Initial check
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    } else {
+        revealElements.forEach(el => el.classList.add('active'));
+    }
     
     /* --- Premium Hero Carousel --- */
     const slides = document.querySelectorAll('.hero-slide');
@@ -44,6 +55,15 @@ document.addEventListener('DOMContentLoaded', () => {
         let slideInterval;
         const intervalTime = 3000;
         
+        const loadSlideBg = (slide) => {
+            if (!slide) return;
+            const bg = slide.querySelector('.hero-slide-bg[data-bg]');
+            if (bg) {
+                bg.style.backgroundImage = `url('${bg.dataset.bg}')`;
+                bg.removeAttribute('data-bg');
+            }
+        };
+
         const goToSlide = (index) => {
             // Remove active classes
             slides.forEach(slide => slide.classList.remove('active'));
@@ -53,6 +73,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (index < 0) index = totalSlides - 1;
             if (index >= totalSlides) index = 0;
             
+            // Load current & preload next slide background lazily
+            loadSlideBg(slides[index]);
+            loadSlideBg(slides[(index + 1) % totalSlides]);
+
             // Set new active class
             slides[index].classList.add('active');
             if (dots[index]) dots[index].classList.add('active');
@@ -113,12 +137,12 @@ document.addEventListener('DOMContentLoaded', () => {
         // Add styles dynamically for lightbox
         const style = document.createElement('style');
         style.innerHTML = `
-            .lightbox-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 2000; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; }
+            .lightbox-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; padding: 16px; background: rgba(0,0,0,0.92); z-index: 2000; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; }
             .lightbox-overlay.active { opacity: 1; }
-            .lightbox-img { max-width: 90%; max-height: 90vh; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); transform: scale(0.95); transition: transform 0.3s; }
+            .lightbox-img { max-width: 94%; max-height: 85vh; object-fit: contain; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); transform: scale(0.95); transition: transform 0.3s; }
             .lightbox-overlay.active .lightbox-img { transform: scale(1); }
-            .lightbox-close { position: absolute; top: 20px; right: 30px; background: none; border: none; color: white; font-size: 2rem; cursor: pointer; transition: color 0.2s; }
-            .lightbox-close:hover { color: var(--color-red); }
+            .lightbox-close { position: absolute; top: 15px; right: 15px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.12); border-radius: 50%; border: none; color: white; font-size: 1.5rem; cursor: pointer; z-index: 2010; transition: color 0.2s, background 0.2s; }
+            .lightbox-close:hover { color: var(--color-red); background: rgba(255,255,255,0.2); }
         `;
         document.head.appendChild(style);
         
@@ -148,4 +172,32 @@ document.addEventListener('DOMContentLoaded', () => {
             if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
         });
     }
+
+    /* --- Keep Full Body for Portrait/Person Images, Keep Cover for Group/Landscape Images --- */
+    const applyPortraitFit = (img, containerClass, portraitClass) => {
+        const container = img.closest('.' + containerClass);
+        if (!container) return;
+        const update = () => {
+            if (img.naturalHeight > img.naturalWidth) {
+                container.style.setProperty('--portrait-bg', `url("${img.currentSrc || img.src}")`);
+                container.classList.add(portraitClass);
+            } else {
+                container.style.removeProperty('--portrait-bg');
+                container.classList.remove(portraitClass);
+            }
+        };
+        if (img.complete && img.naturalWidth > 0) {
+            update();
+        } else {
+            img.addEventListener('load', update, { once: true });
+        }
+    };
+
+    document.querySelectorAll('.gallery-item img').forEach(img => {
+        applyPortraitFit(img, 'gallery-item', 'gallery-item--portrait');
+    });
+
+    document.querySelectorAll('.blog-img-wrapper img').forEach(img => {
+        applyPortraitFit(img, 'blog-img-wrapper', 'is-portrait');
+    });
 });

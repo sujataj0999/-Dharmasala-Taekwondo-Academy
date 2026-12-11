@@ -9,6 +9,8 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
@@ -50,7 +52,36 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center;
             transition: transform 0.5s ease, filter 0.5s ease;
+        }
+        
+        .gallery-item.gallery-item--portrait {
+            background: #0b132b;
+        }
+        
+        .gallery-item.gallery-item--portrait::before {
+            content: '';
+            position: absolute;
+            inset: -20px;
+            background-image: var(--portrait-bg);
+            background-size: cover;
+            background-position: center;
+            filter: blur(18px) brightness(0.75);
+            transform: scale(1.1);
+            z-index: 0;
+        }
+        
+        .gallery-item.gallery-item--portrait img {
+            position: relative;
+            z-index: 1;
+            object-fit: contain;
+            filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45));
+        }
+        
+        .gallery-item.gallery-item--portrait:hover img {
+            transform: scale(1.03);
+            filter: brightness(0.85) drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45));
         }
         
         .gallery-item:hover img {
@@ -69,10 +100,46 @@
             transition: bottom 0.3s ease;
             text-align: center;
             font-weight: 500;
+            z-index: 2;
         }
         
         .gallery-item:hover .gallery-caption {
             bottom: 0;
+        }
+        
+        .gallerySwiper, .portraitSwiper, .videoSwiper {
+            padding-bottom: 40px;
+        }
+
+        /* Dedicated Portrait Container Section (Full-body vertical framing) */
+        .portraitSwiper .gallery-item {
+            aspect-ratio: 3 / 4;
+            background: #0b132b;
+        }
+
+        .portraitSwiper .gallery-item::before {
+            content: '';
+            position: absolute;
+            inset: -16px;
+            background-image: var(--portrait-bg);
+            background-size: cover;
+            background-position: center;
+            filter: blur(10px) brightness(0.75);
+            transform: scale(1.08);
+            z-index: 0;
+        }
+
+        .portraitSwiper .gallery-item img {
+            position: relative;
+            z-index: 1;
+            object-fit: contain;
+            object-position: center;
+            filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45));
+        }
+
+        .portraitSwiper .gallery-item:hover img {
+            transform: scale(1.03);
+            filter: brightness(0.9) drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45));
         }
     </style>
 </head>
@@ -80,7 +147,7 @@
 
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg navbar-premium">
-        <div class="container-fluid px-4 px-lg-5">
+        <div class="container-fluid px-3 px-sm-4 px-lg-5">
             <a class="navbar-brand d-flex align-items-center" href="index.html">
                 <img src="dharmasala_taekwond-_logo.webp" alt="Dharmasala Taekwondo Academy Logo" style="border-radius: 5px;">
                 <span class="navbar-brand-text">Dharmasala Taekwondo Academy</span>
@@ -118,15 +185,30 @@
             <h3 class="text-navy text-center mb-4">Achievements</h3>
             <div class="swiper gallerySwiper mb-5 reveal">
                 <div class="swiper-wrapper">
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/achievements_1.webp" alt="Achievement 1"><div class="gallery-caption">Achievement</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/achievements_2.webp" alt="Achievement 2"><div class="gallery-caption">Achievement</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/achievements_3.webp" alt="Achievement 3"><div class="gallery-caption">Achievement</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/achievements_4.webp" alt="Achievement 4"><div class="gallery-caption">Achievement</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/achievements_5.webp" alt="Achievement 5"><div class="gallery-caption">Achievement</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/achievements_6.jpg" alt="Achievement 6"><div class="gallery-caption">Achievement</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/achievements_7.jpg" alt="Achievement 7"><div class="gallery-caption">Achievement</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/achievements_8.jpg" alt="Achievement 8"><div class="gallery-caption">Achievement</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/achievements_9.jpg" alt="Achievement 9"><div class="gallery-caption">Achievement</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item"><img loading="lazy" decoding="async" src="gallery/achievements_1.webp" alt="Achievement 1"><div class="gallery-caption">Achievement</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item"><img loading="lazy" decoding="async" src="gallery/achievements_2.webp" alt="Achievement 2"><div class="gallery-caption">Achievement</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item"><img loading="lazy" decoding="async" src="gallery/achievements_4.webp" alt="Achievement 4"><div class="gallery-caption">Achievement</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item"><img loading="lazy" decoding="async" src="gallery/achievements_6.webp" alt="Achievement 6"><div class="gallery-caption">Achievement</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item"><img loading="lazy" decoding="async" src="gallery/achievements_7.webp" alt="Achievement 7"><div class="gallery-caption">Achievement</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item"><img loading="lazy" decoding="async" src="gallery/achievements_8.webp" alt="Achievement 8"><div class="gallery-caption">Achievement</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item"><img loading="lazy" decoding="async" src="gallery/achievements_9.webp" alt="Achievement 9"><div class="gallery-caption">Achievement</div></div></div>
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+
+            <!-- Portrait Container Section (Add all future vertical/person portrait images here) -->
+            <h3 class="text-navy text-center mb-4 mt-5">Player</h3>
+            <div class="swiper portraitSwiper mb-5 reveal">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><div class="gallery-item" style="--portrait-bg: url('gallery/technique_focus_2b.webp');"><img loading="lazy" decoding="async" src="gallery/technique_focus_2b.webp" alt="Player Portrait 1"><div class="gallery-caption">Player Portrait</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item" style="--portrait-bg: url('gallery/technique_focus_2.webp');"><img loading="lazy" decoding="async" src="gallery/technique_focus_2.webp" alt="Player Portrait 2"><div class="gallery-caption">Player Portrait</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item" style="--portrait-bg: url('gallery/technique_focus_5.webp');"><img loading="lazy" decoding="async" src="gallery/technique_focus_5.webp" alt="Player Portrait 3"><div class="gallery-caption">Player Portrait</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item" style="--portrait-bg: url('gallery/technique_focus_6.webp');"><img loading="lazy" decoding="async" src="gallery/technique_focus_6.webp" alt="Player Portrait 4"><div class="gallery-caption">Player Portrait</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item" style="--portrait-bg: url('gallery/technique_focus_7.webp');"><img loading="lazy" decoding="async" src="gallery/technique_focus_7.webp" alt="Player Portrait 5"><div class="gallery-caption">Player Portrait</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item" style="--portrait-bg: url('gallery/achievements_3.webp');"><img loading="lazy" decoding="async" src="gallery/achievements_3.webp" alt="Achievement Portrait 1"><div class="gallery-caption">Achievement</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item" style="--portrait-bg: url('gallery/achievements_5.webp');"><img loading="lazy" decoding="async" src="gallery/achievements_5.webp" alt="Achievement Portrait 2"><div class="gallery-caption">Achievement</div></div></div>
                 </div>
                 <div class="swiper-button-next"></div>
                 <div class="swiper-button-prev"></div>
@@ -137,13 +219,13 @@
             <h3 class="text-navy text-center mb-4 mt-5">News Papers</h3>
             <div class="swiper gallerySwiper mb-5 reveal">
                 <div class="swiper-wrapper">
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/newspaper_1.webp" alt="News Paper 1"><div class="gallery-caption">News Coverage</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/newspaper_2.webp" alt="News Paper 2"><div class="gallery-caption">News Coverage</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/newspaper_3.jpg" alt="News Paper 3"><div class="gallery-caption">News Coverage</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/newspaper_4.jpg" alt="News Paper 4"><div class="gallery-caption">News Coverage</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/newspaper_5.jpg" alt="News Paper 5"><div class="gallery-caption">News Coverage</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/newspaper_6.jpg" alt="News Paper 6"><div class="gallery-caption">News Coverage</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/newspaper_7.jpg" alt="News Paper 7"><div class="gallery-caption">News Coverage</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item"><img loading="lazy" decoding="async" src="gallery/newspaper_1.webp" alt="News Paper 1"><div class="gallery-caption">News Coverage</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item gallery-item--portrait" style="--portrait-bg: url('gallery/newspaper_2.webp');"><img loading="lazy" decoding="async" src="gallery/newspaper_2.webp" alt="News Paper 2"><div class="gallery-caption">News Coverage</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item gallery-item--portrait" style="--portrait-bg: url('gallery/newspaper_3.webp');"><img loading="lazy" decoding="async" src="gallery/newspaper_3.webp" alt="News Paper 3"><div class="gallery-caption">News Coverage</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item"><img loading="lazy" decoding="async" src="gallery/newspaper_4.webp" alt="News Paper 4"><div class="gallery-caption">News Coverage</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item gallery-item--portrait" style="--portrait-bg: url('gallery/newspaper_5.webp');"><img loading="lazy" decoding="async" src="gallery/newspaper_5.webp" alt="News Paper 5"><div class="gallery-caption">News Coverage</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item gallery-item--portrait" style="--portrait-bg: url('gallery/newspaper_6.webp');"><img loading="lazy" decoding="async" src="gallery/newspaper_6.webp" alt="News Paper 6"><div class="gallery-caption">News Coverage</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item"><img loading="lazy" decoding="async" src="gallery/newspaper_7.webp" alt="News Paper 7"><div class="gallery-caption">News Coverage</div></div></div>
                 </div>
                 <div class="swiper-button-next"></div>
                 <div class="swiper-button-prev"></div>
@@ -154,13 +236,8 @@
             <h3 class="text-navy text-center mb-4 mt-5">Technique Focus</h3>
             <div class="swiper gallerySwiper mb-5 reveal">
                 <div class="swiper-wrapper">
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/technique_focus.webp" alt="Technique Focus"><div class="gallery-caption">Technique Focus</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/technique_focus_2.jpeg" alt="Technique Focus 2"><div class="gallery-caption">Technique Focus</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/technique_focus_2.jpg" alt="Technique Focus 2"><div class="gallery-caption">Technique Focus</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/technique_focus_3.jpeg" alt="Technique Focus 3"><div class="gallery-caption">Technique Focus</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/technique_focus_5.jpg" alt="Technique Focus 5"><div class="gallery-caption">Technique Focus</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/technique_focus_6.jpg" alt="Technique Focus 6"><div class="gallery-caption">Technique Focus</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/technique_focus_7.jpg" alt="Technique Focus 7"><div class="gallery-caption">Technique Focus</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item"><img loading="lazy" decoding="async" src="gallery/technique_focus.webp" alt="Technique Focus"><div class="gallery-caption">Technique Focus</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item"><img loading="lazy" decoding="async" src="gallery/technique_focus_3.webp" alt="Technique Focus 3"><div class="gallery-caption">Technique Focus</div></div></div>
                 </div>
                 <div class="swiper-button-next"></div>
                 <div class="swiper-button-prev"></div>
@@ -171,11 +248,11 @@
             <h3 class="text-navy text-center mb-4 mt-5">Training Session</h3>
             <div class="swiper gallerySwiper mb-5 reveal">
                 <div class="swiper-wrapper">
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/training_1.webp" alt="Training 1"><div class="gallery-caption">Training Session</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/training_2.webp" alt="Training 2"><div class="gallery-caption">Training Session</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/training_3.webp" alt="Training 3"><div class="gallery-caption">Training Session</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/training_4.webp" alt="Training 4"><div class="gallery-caption">Training Session</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/Training Session_5.jpg" alt="Training 5"><div class="gallery-caption">Training Session</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item"><img loading="lazy" decoding="async" src="gallery/training_1.webp" alt="Training 1"><div class="gallery-caption">Training Session</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item"><img loading="lazy" decoding="async" src="gallery/training_2.webp" alt="Training 2"><div class="gallery-caption">Training Session</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item"><img loading="lazy" decoding="async" src="gallery/training_3.webp" alt="Training 3"><div class="gallery-caption">Training Session</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item"><img loading="lazy" decoding="async" src="gallery/training_4.webp" alt="Training 4"><div class="gallery-caption">Training Session</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item"><img loading="lazy" decoding="async" src="gallery/Training Session_5.webp" alt="Training 5"><div class="gallery-caption">Training Session</div></div></div>
                 </div>
                 <div class="swiper-button-next"></div>
                 <div class="swiper-button-prev"></div>
@@ -186,16 +263,16 @@
             <h3 class="text-navy text-center mb-4 mt-5">Coach & Students</h3>
             <div class="swiper gallerySwiper mb-5 reveal">
                 <div class="swiper-wrapper">
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/coach ans students_1.webp" alt="Coach and Students 1"><div class="gallery-caption">Coach & Students</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/coach ans students_2.webp" alt="Coach and Students 2"><div class="gallery-caption">Coach & Students</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/coach ans students_3.webp" alt="Coach and Students 3"><div class="gallery-caption">Coach & Students</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/coach ans students_4.webp" alt="Coach and Students 4"><div class="gallery-caption">Coach & Students</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/coach ans students_5.webp" alt="Coach and Students 5"><div class="gallery-caption">Coach & Students</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/coach ans students_6.webp" alt="Coach and Students 6"><div class="gallery-caption">Coach & Students</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/coach ans students_7.jpg" alt="Coach and Students 7"><div class="gallery-caption">Coach & Students</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/coach ans students_8.jpg" alt="Coach and Students 8"><div class="gallery-caption">Coach & Students</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/coach ans students_9.jpg" alt="Coach and Students 9"><div class="gallery-caption">Coach & Students</div></div></div>
-                    <div class="swiper-slide"><div class="gallery-item"><img src="gallery/coach ans students_10.jpg" alt="Coach and Students 10"><div class="gallery-caption">Coach & Students</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item"><img loading="lazy" decoding="async" src="gallery/coach ans students_1.webp" alt="Coach and Students 1"><div class="gallery-caption">Coach & Students</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item"><img loading="lazy" decoding="async" src="gallery/coach ans students_2.webp" alt="Coach and Students 2"><div class="gallery-caption">Coach & Students</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item"><img loading="lazy" decoding="async" src="gallery/coach ans students_3.webp" alt="Coach and Students 3"><div class="gallery-caption">Coach & Students</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item"><img loading="lazy" decoding="async" src="gallery/coach ans students_4.webp" alt="Coach and Students 4"><div class="gallery-caption">Coach & Students</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item"><img loading="lazy" decoding="async" src="gallery/coach ans students_5.webp" alt="Coach and Students 5"><div class="gallery-caption">Coach & Students</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item"><img loading="lazy" decoding="async" src="gallery/coach ans students_6.webp" alt="Coach and Students 6"><div class="gallery-caption">Coach & Students</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item"><img loading="lazy" decoding="async" src="gallery/coach ans students_7.webp" alt="Coach and Students 7"><div class="gallery-caption">Coach & Students</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item"><img loading="lazy" decoding="async" src="gallery/coach ans students_8.webp" alt="Coach and Students 8"><div class="gallery-caption">Coach & Students</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item"><img loading="lazy" decoding="async" src="gallery/coach ans students_9.webp" alt="Coach and Students 9"><div class="gallery-caption">Coach & Students</div></div></div>
+                    <div class="swiper-slide"><div class="gallery-item"><img loading="lazy" decoding="async" src="gallery/coach ans students_10.webp" alt="Coach and Students 10"><div class="gallery-caption">Coach & Students</div></div></div>
                 </div>
                 <div class="swiper-button-next"></div>
                 <div class="swiper-button-prev"></div>
@@ -209,19 +286,19 @@
                     <!-- Video Item 1 -->
                     <div class="swiper-slide">
                         <div class="ratio ratio-16x9 shadow-sm rounded overflow-hidden">
-                            <iframe src="https://www.youtube.com/embed/29iKKZHd3VM" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                            <iframe loading="lazy" src="https://www.youtube.com/embed/29iKKZHd3VM" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                         </div>
                     </div>
                     <!-- Video Item 2 -->
                     <div class="swiper-slide">
                         <div class="ratio ratio-16x9 shadow-sm rounded overflow-hidden">
-                            <iframe src="https://www.youtube.com/embed/hBi2sUAB54Q" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                            <iframe loading="lazy" src="https://www.youtube.com/embed/hBi2sUAB54Q" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                         </div>
                     </div>
                     <!-- Video Item 3 -->
                     <div class="swiper-slide">
                         <div class="ratio ratio-16x9 shadow-sm rounded overflow-hidden">
-                            <iframe src="https://www.youtube.com/embed/hIJMzAs6aiA" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                            <iframe loading="lazy" src="https://www.youtube.com/embed/hIJMzAs6aiA" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                         </div>
                     </div>
                 </div>
@@ -294,68 +371,91 @@
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
     <!-- Swiper JS -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+    <script src="js/script.js" defer></script>
     
     <!-- Initialize Swiper -->
     <script>
-      var swipers = document.querySelectorAll('.gallerySwiper');
-      swipers.forEach(function(el) {
-        new Swiper(el, {
-          slidesPerView: 1,
-          spaceBetween: 20,
-          loop: true,
-          autoplay: {
-            delay: 2000,
-            disableOnInteraction: false,
-          },
-          navigation: {
-            nextEl: el.querySelector('.swiper-button-next'),
-            prevEl: el.querySelector('.swiper-button-prev'),
-          },
-          pagination: {
-            el: el.querySelector('.swiper-pagination'),
-            clickable: true,
-          },
-          breakpoints: {
-            576: {
-              slidesPerView: 2,
-              spaceBetween: 20,
-            },
-            768: {
-              slidesPerView: 3,
-              spaceBetween: 30,
-            },
-            992: {
-              slidesPerView: 4,
-              spaceBetween: 30,
-            },
-          },
-        });
-      });
+      document.addEventListener('DOMContentLoaded', function() {
+        var isDesktop = window.innerWidth >= 768;
+        var swipers = document.querySelectorAll('.gallerySwiper, .portraitSwiper');
+        var swiperInstances = [];
 
-      var videoSwipers = document.querySelectorAll('.videoSwiper');
-      videoSwipers.forEach(function(el) {
-        new Swiper(el, {
-          slidesPerView: 1,
-          spaceBetween: 20,
-          loop: false,
-          navigation: {
-            nextEl: el.querySelector('.swiper-button-next'),
-            prevEl: el.querySelector('.swiper-button-prev'),
-          },
-          pagination: {
-            el: el.querySelector('.swiper-pagination'),
-            clickable: true,
-          },
-          breakpoints: {
-            768: {
-              slidesPerView: 2,
-              spaceBetween: 30,
+        swipers.forEach(function(el) {
+          var slideCount = el.querySelectorAll('.swiper-slide').length;
+          var instance = new Swiper(el, {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            loop: slideCount > 4,
+            autoplay: isDesktop ? {
+              delay: 2500,
+              disableOnInteraction: false,
+            } : false,
+            navigation: {
+              nextEl: el.querySelector('.swiper-button-next'),
+              prevEl: el.querySelector('.swiper-button-prev'),
             },
-          },
+            pagination: {
+              el: el.querySelector('.swiper-pagination'),
+              clickable: true,
+            },
+            breakpoints: {
+              576: {
+                slidesPerView: 2,
+                spaceBetween: 20,
+              },
+              768: {
+                slidesPerView: 3,
+                spaceBetween: 30,
+              },
+              992: {
+                slidesPerView: el.classList.contains('gallerySwiper') && slideCount <= 2 ? 2 : 4,
+                spaceBetween: 30,
+              },
+            },
+          });
+          swiperInstances.push({ el: el, instance: instance });
+        });
+
+        // Pause off-screen carousels on desktop so CPU/GPU stays idle
+        if (isDesktop && 'IntersectionObserver' in window) {
+          var swiperObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+              var found = swiperInstances.find(function(item) { return item.el === entry.target; });
+              if (!found || !found.instance.autoplay) return;
+              if (entry.isIntersecting) {
+                found.instance.autoplay.start();
+              } else {
+                found.instance.autoplay.stop();
+              }
+            });
+          }, { threshold: 0.1 });
+          swiperInstances.forEach(function(item) { swiperObserver.observe(item.el); });
+        }
+
+        var videoSwipers = document.querySelectorAll('.videoSwiper');
+        videoSwipers.forEach(function(el) {
+          new Swiper(el, {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            loop: false,
+            navigation: {
+              nextEl: el.querySelector('.swiper-button-next'),
+              prevEl: el.querySelector('.swiper-button-prev'),
+            },
+            pagination: {
+              el: el.querySelector('.swiper-pagination'),
+              clickable: true,
+            },
+            breakpoints: {
+              768: {
+                slidesPerView: 2,
+                spaceBetween: 30,
+              },
+            },
+          });
         });
       });
     </script>

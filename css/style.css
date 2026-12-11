@@ -34,6 +34,10 @@
 }
 
 /* --- Base Styles --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 html, body {
     margin: 0;
     padding: 0;
@@ -43,6 +47,7 @@ html, body {
     line-height: 1.6;
     overflow-x: hidden;
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -73,6 +78,8 @@ img {
 .text-royal { color: var(--color-royal) !important; }
 .text-red { color: var(--color-red) !important; }
 .text-white { color: var(--color-white) !important; }
+.bg-navy { background-color: var(--color-navy) !important; }
+.bg-red { background-color: var(--color-red) !important; color: var(--color-white) !important; }
 
 /* --- Premium Buttons --- */
 .btn-premium {
@@ -138,7 +145,7 @@ img {
     top: 0;
     width: 100%;
     z-index: 1030;
-    transition: all var(--transition-smooth);
+    transition: box-shadow 0.25s ease, background-color 0.25s ease;
     background: var(--color-white);
     padding: 0;
     box-shadow: var(--shadow-sm);
@@ -215,6 +222,27 @@ img {
     border-color: var(--color-navy);
 }
 
+.navbar-premium .nav-link,
+.navbar-premium .navbar-toggler,
+.navbar-premium .btn-premium {
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+}
+
+.navbar-premium .nav-link:focus,
+.navbar-premium .navbar-toggler:focus,
+.navbar-premium .btn-premium:focus {
+    outline: none;
+    box-shadow: none !important;
+}
+
+.navbar-premium .nav-link:focus-visible,
+.navbar-premium .navbar-toggler:focus-visible,
+.navbar-premium .btn-premium:focus-visible {
+    outline: 2px solid var(--color-royal);
+    outline-offset: 2px;
+}
+
 .navbar-toggler-icon {
     background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2811, 19, 43, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }
@@ -223,7 +251,8 @@ img {
 .hero-section {
     position: relative;
     height: 100vh;
-    min-height: 600px;
+    height: 100svh;
+    min-height: 580px;
     background-color: var(--color-navy);
     overflow: hidden;
 }
@@ -402,7 +431,7 @@ img {
 }
 
 .section-title {
-    font-size: 3rem;
+    font-size: clamp(1.75rem, 4.5vw, 3rem);
     margin-bottom: 1rem;
     position: relative;
     display: inline-block;
@@ -472,6 +501,7 @@ img {
     width: 100%;
     height: 300px;
     object-fit: cover;
+    object-position: center;
     transition: transform 0.6s ease;
     opacity: 0.8;
 }
@@ -519,6 +549,20 @@ img {
     border-radius: var(--border-radius);
     overflow: hidden;
     box-shadow: var(--shadow-lg);
+}
+
+.coach-photo {
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.intro-badge {
+    bottom: -20px;
+    left: -20px;
+    border-left: 4px solid var(--color-red);
 }
 
 .coach-img-wrapper::before {
@@ -644,8 +688,8 @@ img {
 /* --- Utilities --- */
 .reveal {
     opacity: 0;
-    transform: translateY(40px);
-    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+    transform: translateY(20px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
 .reveal.active {
@@ -685,26 +729,71 @@ img {
 }
 
 /* Responsive Overrides */
+@media (hover: none), (max-width: 991px) {
+    /* Show program descriptions and gallery captions without requiring hover on touch devices */
+    .program-desc {
+        opacity: 1;
+        max-height: 160px;
+        margin-top: 8px;
+    }
+
+    .gallery-caption {
+        bottom: 0;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1280px) {
+    .navbar-brand img,
+    .navbar-premium.scrolled .navbar-brand img {
+        height: 62px;
+    }
+
+    .navbar-brand-text {
+        font-size: clamp(1rem, 1.35vw, 1.35rem);
+        margin-left: 10px;
+    }
+
+    .nav-link {
+        font-size: 0.95rem;
+        margin: 0 5px;
+    }
+
+    .navbar-nav .btn-premium {
+        padding: 10px 16px;
+        font-size: 0.9rem;
+    }
+}
+
 @media (max-width: 991px) {
     .navbar-premium {
         background-color: var(--color-white);
-        padding: 10px 0;
+        padding: 8px 0;
     }
     
-    .navbar-brand img {
-        height: 55px; /* Smaller logo for mobile */
+    .navbar-brand {
+        flex: 1 1 0%;
+        min-width: 0;
+        margin-right: 8px !important;
+    }
+
+    .navbar-brand img,
+    .navbar-premium.scrolled .navbar-brand img {
+        height: 52px; /* Smaller logo for mobile/tablet */
+        flex-shrink: 0;
     }
     
     .navbar-brand-text {
         font-size: 1.1rem;
         margin-left: 10px;
         line-height: 1.2;
+        white-space: normal;
     }
 
     /* Fix invisible hamburger menu */
     .navbar-premium .navbar-toggler {
         border-color: rgba(11, 19, 43, 0.2);
         padding: 6px 8px;
+        flex-shrink: 0;
     }
     
     .navbar-premium .navbar-toggler-icon {
@@ -715,15 +804,37 @@ img {
         background: var(--color-white);
         padding: 20px;
         border-radius: var(--border-radius);
-        margin-top: 15px;
+        margin-top: 12px;
         box-shadow: 0 10px 30px rgba(0,0,0,0.1);
         text-align: center;
+        max-height: calc(100vh - 80px);
+        overflow-y: auto;
     }
     
     .nav-item {
-        margin-bottom: 12px;
+        width: 100%;
+        margin-bottom: 6px;
         border-bottom: 1px solid rgba(0,0,0,0.05);
-        padding-bottom: 8px;
+        padding-bottom: 6px;
+    }
+
+    .nav-item .nav-link {
+        display: block;
+        width: 100%;
+        margin: 0;
+        padding: 10px 16px;
+        border-radius: 6px;
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-item .nav-link::after {
+        display: none;
+    }
+
+    .nav-item .nav-link:hover,
+    .nav-item .nav-link:active,
+    .nav-item .nav-link.active {
+        background-color: rgba(225, 29, 72, 0.08);
     }
     
     .nav-item:last-child {
@@ -732,12 +843,255 @@ img {
         padding-bottom: 0;
     }
 
+    .section-padding {
+        padding: 64px 0;
+    }
+
+    .page-header {
+        padding: 125px 0 60px !important;
+    }
+
+    .page-header h1 {
+        font-size: 2.5rem !important;
+    }
+
+    .hero-content {
+        padding-top: 80px;
+        padding-bottom: 85px;
+    }
+
     .hero-title {
         font-size: 2.5rem;
     }
+
     .slider-controls {
         bottom: 20px;
         right: 50%;
         transform: translateX(50%);
+    }
+
+    .coach-img-wrapper::before {
+        transform: translate(8px, 8px);
+    }
+}
+
+@media (max-width: 767px) {
+    .section-padding {
+        padding: 50px 0;
+    }
+
+    .section-subtitle {
+        margin-bottom: 2rem;
+        font-size: 1rem;
+    }
+
+    .hero-section {
+        margin-top: 68px;
+        height: auto;
+        min-height: 360px;
+    }
+
+    .hero-slide-bg {
+        background-position: center center;
+        transform: scale(1.02);
+    }
+
+    .hero-content {
+        padding-top: 32px;
+        padding-bottom: 72px;
+        height: auto;
+        min-height: 360px;
+    }
+
+    .hero-overlay {
+        background: linear-gradient(to top, rgba(11, 19, 43, 0.92) 0%, rgba(11, 19, 43, 0.65) 60%, rgba(11, 19, 43, 0.45) 100%);
+    }
+
+    .intro-badge {
+        position: static !important;
+        margin-top: 15px;
+        display: inline-block;
+        padding: 14px 20px !important;
+    }
+
+    .program-detail-img {
+        height: 220px !important;
+    }
+
+    .program-detail-body {
+        padding: 24px 20px !important;
+    }
+
+    .footer {
+        padding-top: 50px;
+    }
+
+    .footer .row.g-5 {
+        --bs-gutter-y: 2rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-brand img,
+    .navbar-premium.scrolled .navbar-brand img {
+        height: 44px;
+    }
+
+    .navbar-brand-text {
+        font-size: 0.95rem;
+        margin-left: 8px;
+        line-height: 1.15;
+    }
+
+    .btn-premium {
+        padding: 12px 22px;
+        font-size: 0.95rem;
+    }
+
+    .page-header {
+        padding: 105px 0 45px !important;
+    }
+
+    .page-header h1 {
+        font-size: 2rem !important;
+    }
+
+    .hero-section {
+        margin-top: 60px;
+        min-height: 330px;
+    }
+
+    .hero-content {
+        padding-top: 26px;
+        padding-bottom: 66px;
+        min-height: 330px;
+    }
+
+    .hero-title {
+        font-size: 1.85rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.95rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .hero-actions {
+        gap: 0.65rem;
+    }
+
+    .hero-actions .btn-premium {
+        padding: 10px 16px;
+        font-size: 0.85rem;
+    }
+
+    .slider-controls {
+        bottom: 16px;
+        gap: 12px;
+        width: max-content;
+    }
+
+    .slider-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    .slider-dot {
+        width: 20px;
+    }
+
+    .slider-dot.active {
+        width: 28px;
+    }
+
+    .premium-card {
+        padding: 28px 20px;
+    }
+
+    .program-img {
+        height: 240px;
+    }
+
+    .program-title {
+        font-size: 1.45rem;
+    }
+
+    .coach-stats {
+        padding: 14px 8px;
+    }
+
+    .coach-stats span {
+        font-size: 0.68rem !important;
+    }
+
+    .swiper-button-next, .swiper-button-prev {
+        width: 34px !important;
+        height: 34px !important;
+    }
+
+    .swiper-button-next::after, .swiper-button-prev::after {
+        font-size: 14px !important;
+    }
+
+    .swiper-button-prev {
+        left: 4px !important;
+    }
+
+    .swiper-button-next {
+        right: 4px !important;
+    }
+
+    .blog-img-wrapper {
+        height: 200px !important;
+    }
+
+    .blog-content {
+        padding: 20px !important;
+    }
+
+    .contact-info-card {
+        padding: 24px 18px !important;
+    }
+
+    .contact-icon {
+        width: 42px !important;
+        height: 42px !important;
+        margin-right: 14px !important;
+        font-size: 1rem !important;
+    }
+
+    .map-container {
+        height: 280px !important;
+    }
+
+    .footer-logo img {
+        height: 55px;
+    }
+
+    .footer-logo-text {
+        font-size: 1.05rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .navbar-brand-text {
+        font-size: 0.85rem;
+    }
+
+    .hero-title {
+        font-size: 1.85rem;
+    }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+    .hero-section {
+        height: auto;
+        min-height: 480px;
+    }
+
+    .hero-content {
+        padding-top: 90px;
+        padding-bottom: 85px;
     }
 }

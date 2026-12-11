@@ -888,19 +888,21 @@ img {
     .hero-section {
         margin-top: 68px;
         height: auto;
-        min-height: 360px;
+        min-height: 320px;
     }
 
     .hero-slide-bg {
+        background-size: contain;
+        background-repeat: no-repeat;
         background-position: center center;
-        transform: scale(1.02);
+        transform: none !important;
     }
 
     .hero-content {
-        padding-top: 32px;
-        padding-bottom: 72px;
+        padding-top: 28px;
+        padding-bottom: 68px;
         height: auto;
-        min-height: 360px;
+        min-height: 320px;
     }
 
     .hero-overlay {
@@ -958,13 +960,13 @@ img {
 
     .hero-section {
         margin-top: 60px;
-        min-height: 330px;
+        min-height: 290px;
     }
 
     .hero-content {
-        padding-top: 26px;
-        padding-bottom: 66px;
-        min-height: 330px;
+        padding-top: 24px;
+        padding-bottom: 64px;
+        min-height: 290px;
     }
 
     .hero-title {

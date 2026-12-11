@@ -19,8 +19,11 @@ DirectoryIndex index.html index.php
 </IfModule>
 
 <IfModule mod_headers.c>
-    <FilesMatch "\.(webp|jpg|jpeg|png|gif|svg|css|js)$">
+    <FilesMatch "\.(webp|jpg|jpeg|png|gif|svg)$">
         Header set Cache-Control "public, max-age=15552000"
+    </FilesMatch>
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "public, max-age=604800"
     </FilesMatch>
     <FilesMatch "\.(html|htm)$">
         Header set Cache-Control "no-cache, must-revalidate"
